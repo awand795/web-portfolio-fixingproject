@@ -38,14 +38,14 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
     <section id="home" className="pt-4 pb-10 lg:pt-6 lg:pb-12">
       <div ref={containerRef} className="w-full grid lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-12 items-center">
 
-        {/* Text content side */}
+        {/* Text content side — portrait leads on mobile, copy sits left on desktop */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="order-2 lg:order-1 text-center lg:text-left"
         >
-          {/* Availability pill — editorial tight, smaller */}
+          {/* Availability — the single place this is stated */}
           <motion.div variants={itemVariants} className="inline-flex items-center gap-2 mb-3">
             <span className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full border text-[10px] font-mono tracking-widest uppercase
               ${darkTheme
@@ -69,7 +69,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
             </TextReveal>
           </div>
 
-          {/* Role — single tight line (location + status live on the portrait caption) */}
+          {/* Role — single tight line (location lives on the portrait caption) */}
           <motion.div variants={itemVariants} className="mb-4">
             <p className={`flex items-center justify-center lg:justify-start gap-3 text-[11px] sm:text-xs font-mono tracking-widest uppercase
               ${darkTheme ? 'text-neutral-400' : 'text-neutral-500'}`}
@@ -120,7 +120,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
             </motion.a>
           </motion.div>
 
-          {/* Credible stats */}
+          {/* Credible stats — all three values stay on one line, no restated availability */}
           <motion.div
             variants={itemVariants}
             className={`grid grid-cols-3 gap-4 py-4 border-t max-w-[520px] mx-auto lg:mx-0
@@ -131,21 +131,21 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
               { num: t('hero.stat2num'), label: t('hero.stat2label') },
               { num: t('hero.stat3num'), label: t('hero.stat3label') },
             ].map((stat) => (
-              <div key={stat.label} className="text-left">
-                <p className={`font-display font-bold text-sm sm:text-base leading-tight mb-0.5
+              <div key={stat.label} className="text-left min-w-0">
+                <p className={`font-display font-bold text-sm sm:text-base leading-tight mb-0.5 whitespace-nowrap
                   ${darkTheme ? 'text-neutral-100' : 'text-neutral-900'}`}>
                   {stat.num}
                 </p>
-                <p className={`text-[10px] font-mono tracking-wider uppercase ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
+                <p className={`text-[10px] font-mono tracking-wider uppercase ${darkTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
                   {stat.label}
                 </p>
               </div>
             ))}
           </motion.div>
 
-          {/* Proof strip */}
-          <motion.div variants={itemVariants} className="mt-4 flex items-center justify-center lg:justify-start gap-4">
-            <span className={`text-[10px] font-mono tracking-[0.2em] uppercase ${darkTheme ? 'text-neutral-600' : 'text-neutral-400'}`}>
+          {/* Proof strip — label and logos now share the same readable weight */}
+          <motion.div variants={itemVariants} className="mt-4 flex items-center justify-center lg:justify-start gap-3">
+            <span className={`text-[10px] font-mono tracking-[0.2em] uppercase ${darkTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
               {t('hero.proofLabel')}
             </span>
             <div className="flex items-center gap-3">
@@ -156,19 +156,19 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
                   alt={s.name}
                   title={s.name}
                   loading="lazy"
-                  className="w-5 h-5 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+                  className="w-5 h-5 object-contain opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
                 />
               ))}
             </div>
           </motion.div>
         </motion.div>
 
-        {/* Profile — fixed ratio 3/4, height-capped so it never pushes the hero off-screen */}
+        {/* Portrait — first on mobile, right column on desktop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex justify-center lg:justify-end order-1 lg:order-2"
+          className="order-1 lg:order-2 flex justify-center lg:justify-end"
         >
           <figure className="relative w-[220px] sm:w-[280px] lg:w-[300px] xl:w-[340px]">
             {/* subtle glow */}
@@ -191,13 +191,10 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
               />
               {/* duotone wash + bottom caption legibility */}
               <div className={`absolute inset-0 pointer-events-none ${darkTheme ? 'bg-gradient-to-t from-black/55 via-transparent to-indigo-950/10' : 'bg-gradient-to-t from-neutral-950/45 via-transparent to-transparent'}`} aria-hidden="true" />
-              <figcaption className="absolute bottom-0 inset-x-0 flex items-center justify-between gap-2 px-3.5 py-2.5">
-                <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-white/90">
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-2 px-3.5 py-2.5">
+                <span className="w-1 h-1 rounded-full bg-white/70" aria-hidden="true" />
+                <span className="text-[10px] font-mono tracking-widest uppercase text-white/90 whitespace-nowrap">
                   {t('hero.photoCaption')}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-white bg-white/15 border border-white/20 backdrop-blur-md px-2 py-1 rounded-full whitespace-nowrap">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  {t('hero.photoStatus')}
                 </span>
               </figcaption>
             </div>

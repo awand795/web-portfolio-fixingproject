@@ -19,10 +19,9 @@ const en: Record<string, string> = {
     'hero.stat1label': 'Experience',
     'hero.stat2num': '15+ Projects',
     'hero.stat2label': 'Shipped & Live',
-    'hero.stat3num': 'Medan / Remote',
-    'hero.stat3label': 'Open to Work',
-    'hero.photoCaption': 'Medan, ID — 3.59°N 98.67°E',
-    'hero.photoStatus': 'Open to freelance',
+    'hero.stat3num': '2 Live Demos',
+    'hero.stat3label': 'Click & Try',
+    'hero.photoCaption': 'Medan, ID',
 
     // Projects
     'projects.kicker': 'SELECTED WORK — 2023—2026',
@@ -54,6 +53,12 @@ const en: Record<string, string> = {
     'skills.description.mid': '— from',
     'skills.description.and': 'to',
     'skills.description.after': 'and everything in between. Backend APIs, databases, mobile UIs — I handle the full stack.',
+    'skills.cat.frontend.title': 'Client Interfaces',
+    'skills.cat.frontend.label': 'FRONTEND & MOBILE',
+    'skills.cat.backend.title': 'Server Engineering',
+    'skills.cat.backend.label': 'BACKEND APIS & SYSTEMS',
+    'skills.cat.data.title': 'Data & Environment',
+    'skills.cat.data.label': 'STORAGE & DEV OPS',
 
     // Contact
     'contact.kicker': 'CONNECT WITH ME',

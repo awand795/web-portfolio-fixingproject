@@ -19,10 +19,9 @@ const id: Record<string, string> = {
     'hero.stat1label': 'Pengalaman',
     'hero.stat2num': '15+ Proyek',
     'hero.stat2label': 'Selesai & Live',
-    'hero.stat3num': 'Medan / Remote',
-    'hero.stat3label': 'Siap Kolaborasi',
-    'hero.photoCaption': 'Medan, ID — 3.59°N 98.67°E',
-    'hero.photoStatus': 'Open to freelance',
+    'hero.stat3num': '2 Demo Live',
+    'hero.stat3label': 'Bisa Dicoba',
+    'hero.photoCaption': 'Medan, ID',
 
     // Projects
     'projects.kicker': 'PILIHAN — 2023—2026',
@@ -54,6 +53,12 @@ const id: Record<string, string> = {
     'skills.description.mid': '— dari',
     'skills.description.and': 'sampai',
     'skills.description.after': 'dan semuanya di antaranya. Backend API, database, UI mobile — saya tangani full stack.',
+    'skills.cat.frontend.title': 'Antarmuka Klien',
+    'skills.cat.frontend.label': 'FRONTEND & MOBILE',
+    'skills.cat.backend.title': 'Rekayasa Server',
+    'skills.cat.backend.label': 'BACKEND, API & SISTEM',
+    'skills.cat.data.title': 'Data & Lingkungan',
+    'skills.cat.data.label': 'DATABASE & DEVOPS',
 
     // Contact
     'contact.kicker': 'HUBUNGI SAYA',

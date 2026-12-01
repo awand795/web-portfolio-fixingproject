@@ -46,8 +46,8 @@ const SocialButton = memo(({ href, label, icon: Icon, darkTheme }: SocialButtonP
       className={`
         flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-mono tracking-wider uppercase transition-all duration-300
         ${darkTheme
-          ? 'bg-[#0f1013]/60 border-neutral-900 text-neutral-400 hover:text-white hover:border-neutral-800 hover:shadow-lg'
-          : 'bg-white border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:border-neutral-300 hover:shadow-sm'
+          ? 'bg-[#0f1013]/60 border-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-700 hover:shadow-lg'
+          : 'bg-white border-neutral-200 text-neutral-700 hover:text-neutral-950 hover:border-neutral-300 hover:shadow-sm'
         }
       `}
     >
@@ -61,19 +61,19 @@ const ContactSection = ({ darkTheme }: ContactSectionProps) => {
   const { t } = useLanguage();
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-16 sm:py-20">
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
-        className="w-full grid lg:grid-cols-2 gap-12 items-start"
+        className="w-full grid lg:grid-cols-2 gap-12 lg:items-center"
       >
         {/* Left Column: CTA & Socials */}
         <motion.div variants={fadeUp}>
-          <p className={`text-[10px] font-mono font-bold tracking-[0.25em] uppercase mb-3 ${darkTheme ? 'text-indigo-400' : 'text-indigo-600'}`}>
+          <p className={`text-[11px] font-mono font-bold tracking-[0.25em] uppercase mb-3 ${darkTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
             <span className="text-indigo-500">//</span> {t('contact.kicker')}
           </p>
-          <h2 className="font-display font-black text-4xl sm:text-5xl text-gradient mb-6">
+          <h2 className={`font-display font-black text-4xl sm:text-5xl tracking-tight mb-6 ${darkTheme ? 'text-neutral-50' : 'text-neutral-950'}`}>
             {t('contact.title')}
           </h2>
           <p className={`text-base leading-relaxed mb-8 max-w-md ${darkTheme ? 'text-neutral-400' : 'text-neutral-600'}`}>
@@ -104,7 +104,7 @@ const ContactSection = ({ darkTheme }: ContactSectionProps) => {
               <Mail size={16} className="text-white" />
             </div>
             <div>
-              <p className="text-[9px] font-mono tracking-widest text-neutral-500 uppercase">{t('contact.emailLabel')}</p>
+              <p className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase">{t('contact.emailLabel')}</p>
               <p className={`text-sm font-semibold transition-colors group-hover:text-indigo-400 ${darkTheme ? 'text-neutral-200' : 'text-neutral-800'}`}>
                 awand795@gmail.com
               </p>
@@ -122,7 +122,7 @@ const ContactSection = ({ darkTheme }: ContactSectionProps) => {
               <Phone size={16} className="text-white" />
             </div>
             <div>
-              <p className="text-[9px] font-mono tracking-widest text-neutral-500 uppercase">{t('contact.phoneLabel')}</p>
+              <p className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase">{t('contact.phoneLabel')}</p>
               <p className={`text-sm font-semibold transition-colors group-hover:text-emerald-400 ${darkTheme ? 'text-neutral-200' : 'text-neutral-800'}`}>
                 +62 823-6285-1796
               </p>
@@ -138,7 +138,7 @@ const ContactSection = ({ darkTheme }: ContactSectionProps) => {
               <MapPin size={16} className="text-white" />
             </div>
             <div>
-              <p className="text-[9px] font-mono tracking-widest text-neutral-500 uppercase">{t('contact.locationLabel')}</p>
+              <p className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase">{t('contact.locationLabel')}</p>
               <p className={`text-sm font-semibold ${darkTheme ? 'text-neutral-200' : 'text-neutral-800'}`}>
                 {t('contact.location')}
               </p>
@@ -148,7 +148,7 @@ const ContactSection = ({ darkTheme }: ContactSectionProps) => {
       </motion.div>
 
       {/* Footer */}
-      <footer className={`py-8 border-t mt-20 ${darkTheme ? 'border-neutral-900' : 'border-neutral-200'}`}>
+      <footer className={`py-8 border-t mt-12 ${darkTheme ? 'border-neutral-900' : 'border-neutral-200'}`}>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -158,7 +158,7 @@ const ContactSection = ({ darkTheme }: ContactSectionProps) => {
             <ArrowUp size={14} />
             {t('footer.backToTop')}
           </button>
-          <p className={`text-xs font-mono tracking-wide ${darkTheme ? 'text-neutral-600' : 'text-neutral-400'}`}>
+          <p className={`text-xs font-mono tracking-wide ${darkTheme ? 'text-neutral-400' : 'text-neutral-500'}`}>
             © {new Date().getFullYear()} Awanda. {t('footer.builtWith')}
           </p>
         </div>
