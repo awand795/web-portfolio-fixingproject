@@ -6,7 +6,14 @@ const { Pool } = pg;
 
 const JWT_SECRET = process.env.JWT_SECRET || 'jwt_dev_fallback';
 
-// Connection pool to Aiven PostgreSQL
+// Connection pool to Aiven PostgreSQL.
+// Serverless tuning — this is what keeps Aiven RAM in check:
+// - max: 1 — a warm lambda only ever needs a single backend (requests are handled one at a time)
+// - allowExitOnIdle: true — idle clients no longer hold the event loop open, so the frozen
+//   container actually shuts down and RELEASES its Postgres connection instead of leaving an
+//   idle backend resident on Aiven forever. Without this, every cold start added a permanent
+//   idle connection (max 5 each) and the instance slowly ran out of memory while doing nothing.
+// - idleTimeoutMillis: 10s — closes anything left idle quickly.
 const pool = new Pool({
   host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT || '25789', 10),
@@ -16,10 +23,22 @@ const pool = new Pool({
   ssl: {
     rejectUnauthorized: false
   },
-  max: 5,
-  idleTimeoutMillis: 30000,
+  max: 1,
+  idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 5000,
+  allowExitOnIdle: true,
+  application_name: 'awanda-portfolio-netlify',
 });
+
+// A dropped backend (Aiven restart, network blip) must not kill the lambda or leak the client.
+pool.on('error', (err) => {
+  console.error('Unexpected idle postgres client error:', err.message);
+});
+
+// Tiny in-memory cache for the public post list. One reader on the blog page would otherwise
+// hit Postgres on every mount/tag switch; this keeps Aiven idle even under browsing.
+const POSTS_CACHE_TTL_MS = 60_000;
+const postsCache = new Map<string, { at: number; posts: any[] }>();
 
 // Helper for CORS response headers
 const headers = {
@@ -29,10 +48,10 @@ const headers = {
   'Content-Type': 'application/json'
 };
 
-function jsonResponse(statusCode: number, data: any) {
+function jsonResponse(statusCode: number, data: any, extraHeaders: Record<string, string> = {}) {
   return {
     statusCode,
-    headers,
+    headers: { ...headers, ...extraHeaders },
     body: JSON.stringify(data)
   };
 }
@@ -81,6 +100,15 @@ export const handler = async (event: any, context: any) => {
   let client: any = null;
 
   try {
+    // Token-only route: no DB work, so no connection is opened for it.
+    if (path === '/auth/me' && method === 'GET') {
+      const admin = verifyAdmin(event.headers.authorization || event.headers.Authorization);
+      if (!admin) {
+        return jsonResponse(401, { error: 'Unauthorized' });
+      }
+      return jsonResponse(200, { user: admin });
+    }
+
     client = await pool.connect();
 
     // ----------------------------------------------------
@@ -122,14 +150,6 @@ export const handler = async (event: any, context: any) => {
       });
     }
 
-    if (path === '/auth/me' && method === 'GET') {
-      const admin = verifyAdmin(event.headers.authorization || event.headers.Authorization);
-      if (!admin) {
-        return jsonResponse(401, { error: 'Unauthorized' });
-      }
-      return jsonResponse(200, { user: admin });
-    }
-
     // ----------------------------------------------------
     // ADMIN POSTS ROUTES (Requires Admin Token)
     // ----------------------------------------------------
@@ -152,6 +172,16 @@ export const handler = async (event: any, context: any) => {
       const q = event.queryStringParameters?.q || '';
       const tag = event.queryStringParameters?.tag || '';
 
+      const cacheKey = `${q}|${tag}`;
+      const cached = postsCache.get(cacheKey);
+      if (cached && Date.now() - cached.at < POSTS_CACHE_TTL_MS) {
+        return jsonResponse(
+          200,
+          { posts: cached.posts },
+          { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' }
+        );
+      }
+
       let query = 'SELECT id, title, slug, summary, cover_image, tags, views, created_at FROM posts WHERE published = true';
       const params: any[] = [];
 
@@ -168,7 +198,18 @@ export const handler = async (event: any, context: any) => {
       query += ' ORDER BY created_at DESC';
 
       const result = await client.query(query, params);
-      return jsonResponse(200, { posts: result.rows });
+
+      postsCache.set(cacheKey, { at: Date.now(), posts: result.rows });
+      if (postsCache.size > 32) {
+        const oldest = [...postsCache.entries()].sort((a, b) => a[1].at - b[1].at)[0];
+        if (oldest) postsCache.delete(oldest[0]);
+      }
+
+      return jsonResponse(
+        200,
+        { posts: result.rows },
+        { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' }
+      );
     }
 
     // GET /posts/:slug
@@ -224,6 +265,7 @@ export const handler = async (event: any, context: any) => {
         [title, cleanSlug, summary || '', content, cover_image || '', tags || [], published ?? true]
       );
 
+      postsCache.clear();
       return jsonResponse(201, { message: 'Postingan berhasil dibuat', post: result.rows[0] });
     }
 
@@ -257,6 +299,7 @@ export const handler = async (event: any, context: any) => {
         return jsonResponse(404, { error: 'Artikel tidak ditemukan' });
       }
 
+      postsCache.clear();
       return jsonResponse(200, { message: 'Postingan berhasil diperbarui', post: result.rows[0] });
     }
 
@@ -276,6 +319,7 @@ export const handler = async (event: any, context: any) => {
         return jsonResponse(404, { error: 'Artikel tidak ditemukan' });
       }
 
+      postsCache.clear();
       return jsonResponse(200, { message: 'Postingan berhasil dihapus' });
     }
 

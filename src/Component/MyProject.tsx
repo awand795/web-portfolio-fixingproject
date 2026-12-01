@@ -25,6 +25,8 @@ interface MyProjectProps {
   darkTheme: boolean;
 }
 
+type CardVariant = 'featured' | 'wide' | 'compact';
+
 const projects: Project[] = [
   {
     id: 2,
@@ -133,10 +135,14 @@ const LazyVideo = React.memo(({ src, poster, className }: { src: string; poster?
   );
 });
 
-const CardMedia = React.memo(({ project, darkTheme, large }: { project: Project; darkTheme: boolean; large?: boolean }) => {
-  const wrapper = large
-    ? 'relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[360px] overflow-hidden'
-    : 'relative w-full aspect-[16/10] overflow-hidden';
+const MEDIA_WRAPPER: Record<CardVariant, string> = {
+  featured: 'relative w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px] overflow-hidden',
+  wide: 'relative w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[200px] overflow-hidden',
+  compact: 'relative w-full aspect-[16/10] overflow-hidden',
+};
+
+const CardMedia = React.memo(({ project, darkTheme, variant }: { project: Project; darkTheme: boolean; variant: CardVariant }) => {
+  const wrapper = MEDIA_WRAPPER[variant];
 
   if (project.media?.type === 'video') {
     return (
@@ -156,6 +162,8 @@ const CardMedia = React.memo(({ project, darkTheme, large }: { project: Project;
   }
 
   // Editorial poster for projects without media — equal visual weight, same ratio as video
+  const posterTitle = variant === 'featured' ? 'text-3xl sm:text-4xl' : variant === 'wide' ? 'text-xl sm:text-2xl' : 'text-2xl';
+
   return (
     <div className={`${wrapper} flex flex-col ${darkTheme ? 'bg-neutral-900/40' : 'bg-neutral-100'}`}>
       <div
@@ -165,15 +173,15 @@ const CardMedia = React.memo(({ project, darkTheme, large }: { project: Project;
       />
       <BrowserChrome darkTheme={darkTheme} />
       <div className="relative flex-1 flex flex-col justify-end p-5">
-        <p className={`font-display font-black tracking-tight leading-none ${large ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}
+        <p className={`font-display font-black tracking-tight leading-none ${posterTitle}`}
           style={{ color: darkTheme ? '#fff' : '#111' }}>
           {project.title}
         </p>
-        <p className={`mt-2 text-xs font-mono tracking-widest uppercase ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
+        <p className={`mt-2 text-[10px] font-mono tracking-widest uppercase ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
           {project.tags.join('  •  ')}
         </p>
         <span
-          className="absolute right-3 bottom-0 font-display font-black select-none leading-none text-[72px] opacity-10"
+          className="absolute right-3 bottom-0 font-display font-black select-none leading-none text-[64px] opacity-10"
           style={{ color: project.accent }}
           aria-hidden="true"
         >
@@ -184,8 +192,15 @@ const CardMedia = React.memo(({ project, darkTheme, large }: { project: Project;
   );
 });
 
-const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkTheme: boolean; large?: boolean }) => {
+const CARD_LAYOUT: Record<CardVariant, string> = {
+  featured: 'lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch',
+  wide: 'lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch',
+  compact: '',
+};
+
+const ProjectCard = ({ project, darkTheme, variant }: { project: Project; darkTheme: boolean; variant: CardVariant }) => {
   const { t } = useLanguage();
+  const isFeatured = variant === 'featured';
 
   return (
     <article
@@ -193,11 +208,11 @@ const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkThem
         ${darkTheme
           ? 'bg-[#0e0f12] border-neutral-800/80 hover:border-neutral-700 hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]'
           : 'bg-white border-neutral-200 hover:border-neutral-300 hover:shadow-[0_20px_45px_rgba(0,0,0,0.08)]'
-        } ${large ? 'lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-stretch' : ''}`}
+        } ${CARD_LAYOUT[variant]}`}
     >
-      <CardMedia project={project} darkTheme={darkTheme} large={large} />
+      <CardMedia project={project} darkTheme={darkTheme} variant={variant} />
 
-      <div className={`flex flex-col flex-1 min-w-0 ${large ? 'p-6 lg:p-8' : 'p-6'}`}>
+      <div className={`flex flex-col flex-1 min-w-0 ${isFeatured ? 'p-6 lg:p-8' : variant === 'wide' ? 'p-5 sm:p-6' : 'p-6'}`}>
         <div className="flex items-center justify-between mb-3">
           <span className="text-[11px] font-mono font-bold tracking-widest" style={{ color: project.accent }}>
             {String(project.id).padStart(2, '0')} //
@@ -208,7 +223,7 @@ const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkThem
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold hover:underline"
               style={{ color: project.accent }}
             >
               <Globe size={12} />
@@ -221,7 +236,7 @@ const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkThem
           )}
         </div>
 
-        <h3 className={`font-display font-bold tracking-tight mb-2 ${large ? 'text-2xl' : 'text-lg'} ${darkTheme ? 'text-neutral-50' : 'text-neutral-950'}`}>
+        <h3 className={`font-display font-bold tracking-tight mb-2 ${isFeatured ? 'text-2xl' : variant === 'wide' ? 'text-lg' : 'text-lg'} ${darkTheme ? 'text-neutral-50' : 'text-neutral-950'}`}>
           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t('projects.viewProject')} ${project.title}`} className="hover:underline decoration-indigo-500/50 underline-offset-4">
             {project.title}
           </a>
@@ -230,11 +245,11 @@ const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkThem
         <p className={`text-sm font-medium mb-2 ${darkTheme ? 'text-neutral-300' : 'text-neutral-700'}`}>
           {t(`projects.outcome.${project.id}`)}
         </p>
-        <p className={`text-sm leading-relaxed mb-5 ${large ? 'line-clamp-4' : 'line-clamp-2'} ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
+        <p className={`text-[13px] leading-relaxed mb-4 ${isFeatured ? 'line-clamp-4' : 'line-clamp-2'} ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
           {t(`projects.desc.${project.id}`)}
         </p>
 
-        <div className="flex flex-wrap gap-1.5 mb-5">
+        <div className="flex flex-wrap gap-1.5 mb-4">
           {project.tags.map((tag) => (
             <span
               key={tag}
@@ -246,7 +261,7 @@ const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkThem
           ))}
         </div>
 
-        <div className={`flex items-center justify-between text-xs font-semibold border-t pt-4 mt-auto
+        <div className={`flex items-center justify-between text-xs font-semibold border-t pt-3.5 mt-auto
           ${darkTheme ? 'border-neutral-800/80' : 'border-neutral-100'}`}>
           <a
             href={project.githubUrl}
@@ -267,6 +282,20 @@ const ProjectCard = ({ project, darkTheme, large }: { project: Project; darkThem
 const MyProject = ({ darkTheme }: MyProjectProps) => {
   const { t } = useLanguage();
 
+  // Six projects, one deliberate rhythm on a 6-column bed:
+  // row 1 — full-width showcase · rows 2 — three compact cards · row 3 — two wider cards.
+  const featured = projects[0];
+  const rest = projects.slice(1);
+
+  const spanFor = (index: number) => {
+    const isLast = index === rest.length - 1;
+    // lg: first three share a row (2 cols each), the final two widen (3 cols each)
+    const lg = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
+    // md: two per row, and the odd last card stretches to close the gap
+    const md = index === rest.length - 1 ? 'md:col-span-2' : 'md:col-span-1';
+    return `${md} ${lg}`;
+  };
+
   return (
     <div id="project" className="scroll-mt-24">
       <motion.div
@@ -274,7 +303,7 @@ const MyProject = ({ darkTheme }: MyProjectProps) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+        className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
       >
         <div>
           <p className={`text-[11px] font-mono font-bold tracking-[0.25em] uppercase mb-3 ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
@@ -298,17 +327,28 @@ const MyProject = ({ darkTheme }: MyProjectProps) => {
         </a>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {projects.map((project, i) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+        {/* Spotlight */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="md:col-span-2 lg:col-span-6"
+        >
+          <ProjectCard project={featured} darkTheme={darkTheme} variant="featured" />
+        </motion.div>
+
+        {rest.map((project, i) => (
           <motion.div
             key={project.id}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className={project.featured ? 'md:col-span-2 lg:col-span-3' : ''}
+            className={spanFor(i)}
           >
-            <ProjectCard project={project} darkTheme={darkTheme} large={project.featured} />
+            <ProjectCard project={project} darkTheme={darkTheme} variant={i >= 3 ? 'wide' : 'compact'} />
           </motion.div>
         ))}
       </div>

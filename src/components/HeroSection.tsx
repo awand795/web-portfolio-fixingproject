@@ -35,8 +35,8 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
   };
 
   return (
-    <section id="home" className="pt-10 pb-12 lg:pt-14 lg:pb-16">
-      <div ref={containerRef} className="w-full grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+    <section id="home" className="pt-4 pb-10 lg:pt-6 lg:pb-12">
+      <div ref={containerRef} className="w-full grid lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-12 items-center">
 
         {/* Text content side */}
         <motion.div
@@ -46,7 +46,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
           className="order-2 lg:order-1 text-center lg:text-left"
         >
           {/* Availability pill — editorial tight, smaller */}
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 mb-4">
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 mb-3">
             <span className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full border text-[10px] font-mono tracking-widest uppercase
               ${darkTheme
                 ? 'bg-neutral-900/70 border-neutral-800 text-neutral-300'
@@ -61,44 +61,35 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
           <div className="mb-2">
             <TextReveal>
               <h1
-                className={`font-display font-black leading-[0.95] tracking-tighter ${darkTheme ? 'text-neutral-50' : 'text-neutral-950'}`}
-                style={{ fontSize: 'clamp(3rem, 7vw, 5rem)' }}
+                className={`font-display font-black leading-[0.92] tracking-tighter ${darkTheme ? 'text-neutral-50' : 'text-neutral-950'}`}
+                style={{ fontSize: 'clamp(2.6rem, min(6.5vw, 9vh), 4.5rem)' }}
               >
                 Awanda<span className="text-indigo-500">.</span>
               </h1>
             </TextReveal>
           </div>
 
-          {/* Role + single-line meta (opsi A: lokasi + status satu baris) */}
+          {/* Role — single tight line (location + status live on the portrait caption) */}
           <motion.div variants={itemVariants} className="mb-4">
-            <p className={`flex items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm font-mono tracking-widest uppercase
+            <p className={`flex items-center justify-center lg:justify-start gap-3 text-[11px] sm:text-xs font-mono tracking-widest uppercase
               ${darkTheme ? 'text-neutral-400' : 'text-neutral-500'}`}
             >
               <span className={`hidden sm:inline-block h-px w-8 ${darkTheme ? 'bg-neutral-700' : 'bg-neutral-300'}`} aria-hidden="true" />
               {t('hero.title')}
-            </p>
-            <p className={`mt-2 flex items-center justify-center lg:justify-start gap-2 text-[11px] font-mono tracking-widest uppercase
-              ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
-              <span>{t('hero.photoCaption')}</span>
-              <span aria-hidden="true">•</span>
-              <span className={`inline-flex items-center gap-1.5 ${darkTheme ? 'text-emerald-400' : 'text-emerald-600'}`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {t('hero.photoStatus')}
-              </span>
             </p>
           </motion.div>
 
           {/* Description */}
           <motion.p
             variants={itemVariants}
-            className={`text-base sm:text-lg leading-relaxed mb-5 max-w-[540px] mx-auto lg:mx-0
+            className={`text-[15px] sm:text-base lg:text-[17px] leading-relaxed mb-5 max-w-[520px] mx-auto lg:mx-0
               ${darkTheme ? 'text-neutral-400' : 'text-neutral-600'}`}
           >
             {t('hero.description')}
           </motion.p>
 
           {/* CTAs — editorial: solid + ghost, closer to description */}
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-3 mb-7 justify-center lg:justify-start items-center">
+          <motion.div variants={itemVariants} className="flex flex-wrap gap-3 mb-6 justify-center lg:justify-start items-center">
             <motion.a
               href="/files/CV Fullstack Developer - Awanda.pdf"
               target="_blank"
@@ -106,7 +97,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
               download
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300
+              className={`inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full font-semibold text-sm transition-all duration-300
                 ${darkTheme
                   ? 'bg-neutral-50 text-neutral-950 hover:bg-white'
                   : 'bg-neutral-950 text-white hover:bg-neutral-800'}`}
@@ -119,7 +110,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
               href="#contact"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className={`inline-flex items-center gap-1.5 px-6 py-3 rounded-full font-semibold text-sm border transition-all duration-300
+              className={`inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full font-semibold text-sm border transition-all duration-300
                 ${darkTheme
                   ? 'border-neutral-800 text-neutral-300 hover:border-neutral-600 hover:text-white'
                   : 'border-neutral-300 text-neutral-700 hover:border-neutral-900 hover:text-neutral-950'}`}
@@ -132,7 +123,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
           {/* Credible stats */}
           <motion.div
             variants={itemVariants}
-            className={`grid grid-cols-3 gap-4 py-5 border-t max-w-[540px] mx-auto lg:mx-0
+            className={`grid grid-cols-3 gap-4 py-4 border-t max-w-[520px] mx-auto lg:mx-0
               ${darkTheme ? 'border-neutral-900' : 'border-neutral-200'}`}
           >
             {[
@@ -141,11 +132,11 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
               { num: t('hero.stat3num'), label: t('hero.stat3label') },
             ].map((stat) => (
               <div key={stat.label} className="text-left">
-                <p className={`font-display font-bold text-base sm:text-lg leading-tight mb-1
+                <p className={`font-display font-bold text-sm sm:text-base leading-tight mb-0.5
                   ${darkTheme ? 'text-neutral-100' : 'text-neutral-900'}`}>
                   {stat.num}
                 </p>
-                <p className={`text-[11px] font-mono tracking-wider uppercase ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
+                <p className={`text-[10px] font-mono tracking-wider uppercase ${darkTheme ? 'text-neutral-500' : 'text-neutral-500'}`}>
                   {stat.label}
                 </p>
               </div>
@@ -153,7 +144,7 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
           </motion.div>
 
           {/* Proof strip */}
-          <motion.div variants={itemVariants} className="mt-5 flex items-center justify-center lg:justify-start gap-4">
+          <motion.div variants={itemVariants} className="mt-4 flex items-center justify-center lg:justify-start gap-4">
             <span className={`text-[10px] font-mono tracking-[0.2em] uppercase ${darkTheme ? 'text-neutral-600' : 'text-neutral-400'}`}>
               {t('hero.proofLabel')}
             </span>
@@ -172,14 +163,14 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
           </motion.div>
         </motion.div>
 
-        {/* Profile — fixed ratio 3/4, no layout shift, fade only */}
+        {/* Profile — fixed ratio 3/4, height-capped so it never pushes the hero off-screen */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="flex justify-center lg:justify-end order-1 lg:order-2"
         >
-          <figure className="relative w-[260px] sm:w-[320px] lg:w-[360px] xl:w-[380px]">
+          <figure className="relative w-[220px] sm:w-[280px] lg:w-[300px] xl:w-[340px]">
             {/* subtle glow */}
             <div
               className={`absolute -inset-6 rounded-[2rem] blur-3xl pointer-events-none ${darkTheme ? 'bg-indigo-500/[0.07]' : 'bg-indigo-500/[0.08]'}`}
@@ -194,17 +185,17 @@ const HeroSection = ({ darkTheme }: HeroSectionProps) => {
                 alt="Awanda — Software Engineer"
                 fetchPriority="high"
                 decoding="async"
-                width={360}
-                height={480}
-                className="w-full aspect-[3/4] h-auto object-cover object-center contrast-[1.03] saturate-[0.92]"
+                width={340}
+                height={453}
+                className="w-full aspect-[3/4] max-h-[46vh] lg:max-h-[52vh] h-auto object-cover object-center contrast-[1.03] saturate-[0.92]"
               />
               {/* duotone wash + bottom caption legibility */}
               <div className={`absolute inset-0 pointer-events-none ${darkTheme ? 'bg-gradient-to-t from-black/55 via-transparent to-indigo-950/10' : 'bg-gradient-to-t from-neutral-950/45 via-transparent to-transparent'}`} aria-hidden="true" />
-              <figcaption className="absolute bottom-0 inset-x-0 flex items-center justify-between px-4 py-3">
-                <span className="text-[10px] font-mono tracking-widest uppercase text-white/90">
+              <figcaption className="absolute bottom-0 inset-x-0 flex items-center justify-between gap-2 px-3.5 py-2.5">
+                <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-white/90">
                   {t('hero.photoCaption')}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase text-white bg-white/15 border border-white/20 backdrop-blur-md px-2 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-white bg-white/15 border border-white/20 backdrop-blur-md px-2 py-1 rounded-full whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   {t('hero.photoStatus')}
                 </span>
